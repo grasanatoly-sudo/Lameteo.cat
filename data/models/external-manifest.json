@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-03T18:56:10Z",
+  "generated_at": "2026-12-04T14:03:03Z",
   "models": [
     {
       "id": "gfs",
-      "run": "2026-12-03T12:00:00Z",
+      "run": "2026-12-04T06:00:00Z",
       "variables": [
         "temperature_2m",
         "temperature_850",
@@ -21,33 +21,6 @@
         "cape",
         "cin",
         "cloud_cover",
-        "snow_depth",
-        "visibility"
-      ],
-      "regions": [
-        "catalunya",
-        "peninsula",
-        "mediterrani",
-        "europa"
-      ]
-    },
-    {
-      "id": "icon_eu",
-      "run": "2026-12-03T00:00:00Z",
-      "variables": [
-        "temperature_2m",
-        "dewpoint_2m",
-        "relative_humidity_2m",
-        "pressure_msl",
-        "precipitation",
-        "wind_10m",
-        "gust",
-        "cape",
-        "cin",
-        "cloud_cover",
-        "cloud_cover_low",
-        "cloud_cover_mid",
-        "cloud_cover_high",
         "snow_depth",
         "visibility"
       ],
