@@ -3,6 +3,7 @@ name: ECMWF V4 multi-variable maps
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "models/ecmwf/generate_v4_fields.py"
       - ".github/workflows/ecmwf-v4.yml"
@@ -45,6 +46,7 @@ jobs:
         run: python models/ecmwf/generate_v4_fields.py
 
       - name: Publish V4 data
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "Lameteo Models Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -54,4 +56,20 @@ jobs:
             exit 0
           fi
           git commit -m "data: update ECMWF V4 interactive fields"
-          git push
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main
+            git rebase FETCH_HEAD
+            if push_output=$(LC_ALL=C git push --porcelain origin HEAD:refs/heads/main 2>&1); then
+              printf '%s\n' "$push_output"
+              exit 0
+            fi
+            printf '%s\n' "$push_output" >&2
+            if ! grep -Eq '\[rejected\][[:space:]]+\((fetch first|non-fast-forward)\)' <<<"$push_output"; then
+              exit 1
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep "$attempt"
+            fi
+          done
+          echo "main kept moving; V4 was not published." >&2
+          exit 1
