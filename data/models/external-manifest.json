@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-04T23:59:45Z",
+  "generated_at": "2026-12-05T14:32:12Z",
   "models": [
     {
       "id": "gfs",
-      "run": "2026-12-04T18:00:00Z",
+      "run": "2026-12-05T06:00:00Z",
       "variables": [
         "temperature_2m",
         "temperature_850",
